@@ -2,17 +2,18 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Pastel Zoo Snake｜粉藍夢境動物貪吃蛇</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>✦ 超餓蛇蛇 ✦</title>
   <style>
     :root {
-      --pink-light: #ffe4ec;
+      --bg-page: #ffeef3;
+      --pink-light: #ffdce6;
       --pink-main: #ff9ebb;
-      --pink-deep: #ff759f;
-      --blue-light: #e0f2fe;
-      --blue-main: #8ecae6;
-      --blue-deep: #5aa9e6;
-      --white-glass: rgba(255, 255, 255, 0.78);
+      --pink-deep: #f06595;
+      --blue-light: #e3f2fd;
+      --blue-main: #7ec4ea;
+      --blue-deep: #4ea3d8;
+      --white: #ffffff;
       --text-main: #4a5568;
       --text-sub: #718096;
     }
@@ -25,49 +26,56 @@
       -webkit-user-select: none;
     }
 
+    html, body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #ffd6e5 0%, #ffffff 50%, #cce8ff 100%);
+      justify-content: flex-start;
+      background-color: var(--bg-page);
       color: var(--text-main);
-      overflow: hidden;
-      padding: 16px;
-    }
-
-    .bg-bubble {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(50px);
-      z-index: -1;
-      opacity: 0.65;
-      animation: float 8s ease-in-out infinite alternate;
-    }
-    .b1 { width: 280px; height: 280px; background: #ffb3c6; top: -60px; left: -60px; }
-    .b2 { width: 320px; height: 320px; background: #a2d2ff; bottom: -80px; right: -60px; animation-delay: 2s; }
-    .b3 { width: 200px; height: 200px; background: #ffffff; top: 40%; left: 60%; animation-delay: 4s; }
-
-    @keyframes float {
-      0% { transform: translateY(0px) scale(1); }
-      100% { transform: translateY(-20px) scale(1.05); }
+      padding: 36px 14px calc(40px + env(safe-area-inset-bottom));
     }
 
     .game-wrapper {
-      background: var(--white-glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      border-radius: 28px;
-      padding: 20px 24px;
-      box-shadow: 0 20px 45px rgba(142, 202, 230, 0.25), 0 8px 20px rgba(255, 158, 187, 0.18);
+      position: relative;
+      margin: auto 0;
+      background-color: var(--white);
+      border: 2.5px solid #ffc8d8;
+      border-radius: 26px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 10px 0 #ffd6e2;
       display: flex;
       flex-direction: column;
       align-items: center;
-      max-width: 480px;
+      max-width: 460px;
       width: 100%;
+    }
+
+    /* 卡片角落純色手繪小物 */
+    .corner-deco {
+      position: absolute;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .deco-cloud {
+      top: -30px;
+      right: 18px;
+      width: 72px;
+      height: 48px;
+    }
+    .deco-macaron {
+      bottom: -16px;
+      left: 12px;
+      width: 58px;
+      height: 54px;
     }
 
     .header {
@@ -75,37 +83,36 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .title-group h1 {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
-      background: linear-gradient(90deg, var(--pink-deep), var(--blue-deep));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--pink-deep);
       letter-spacing: 0.5px;
     }
 
     .title-group p {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--text-sub);
+      margin-top: 2px;
     }
 
     .sound-btn {
-      background: #ffffff;
-      border: 1.5px solid var(--pink-light);
+      background-color: var(--pink-light);
+      border: none;
       border-radius: 50%;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       font-size: 1rem;
       color: var(--pink-deep);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
-      transition: transform 0.15s ease;
+      flex-shrink: 0;
+      transition: transform 0.12s ease;
     }
     .sound-btn:active { transform: scale(0.92); }
 
@@ -113,32 +120,30 @@
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .stat-card {
-      background: rgba(255, 255, 255, 0.9);
-      border-radius: 16px;
-      padding: 8px 10px;
+      background-color: #fff3f7;
+      border-radius: 14px;
+      padding: 7px 8px;
       text-align: center;
-      border: 1.5px solid rgba(255, 228, 236, 0.8);
-      box-shadow: 0 4px 12px rgba(142, 202, 230, 0.12);
     }
 
     .stat-card.blue-accent {
-      border-color: rgba(224, 242, 254, 0.9);
+      background-color: var(--blue-light);
     }
 
     .stat-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-sub);
       font-weight: 600;
       margin-bottom: 2px;
     }
 
     .stat-value {
-      font-size: 1.2rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--pink-deep);
     }
@@ -148,40 +153,42 @@
     }
 
     .status-bar {
-      height: 24px;
+      min-height: 24px;
       margin-bottom: 8px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      font-size: 0.82rem;
+      gap: 6px;
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
     .badge {
       padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       animation: pulse 1s infinite alternate;
     }
-    .badge-combo { background: var(--pink-light); color: var(--pink-deep); }
-    .badge-shield { background: var(--blue-light); color: var(--blue-deep); }
-    .badge-double { background: #f3e8ff; color: #7e22ce; }
+    .badge-combo { background-color: var(--pink-light); color: var(--pink-deep); }
+    .badge-shield { background-color: var(--blue-light); color: var(--blue-deep); }
+    .badge-double { background-color: #f3e8ff; color: #7e22ce; }
 
     @keyframes pulse {
       from { transform: scale(1); }
-      to { transform: scale(1.06); }
+      to { transform: scale(1.05); }
     }
 
     .canvas-container {
       position: relative;
       width: 100%;
+      max-width: 380px;
       aspect-ratio: 1 / 1;
       border-radius: 20px;
       overflow: hidden;
-      background: #ffffff;
-      border: 3px solid #ffffff;
-      box-shadow: inset 0 0 20px rgba(142, 202, 230, 0.2), 0 8px 24px rgba(142, 202, 230, 0.2);
+      background-color: var(--white);
+      border: 3px solid var(--pink-light);
+      touch-action: none;
     }
 
     canvas {
@@ -193,16 +200,14 @@
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background-color: rgba(255, 255, 255, 0.95);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
-      transition: opacity 0.25s ease;
+      padding: 16px;
+      transition: opacity 0.2s ease;
     }
 
     .overlay.hidden {
@@ -210,70 +215,79 @@
       pointer-events: none;
     }
 
+    .hero-mascot {
+      width: 68px;
+      height: 68px;
+      margin-bottom: 4px;
+      animation: bobble 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes bobble {
+      from { transform: translateY(0px) rotate(-3deg); }
+      to { transform: translateY(-4px) rotate(3deg); }
+    }
+
     .overlay h2 {
-      font-size: 1.65rem;
+      font-size: 1.5rem;
       font-weight: 800;
-      margin-bottom: 8px;
-      background: linear-gradient(90deg, var(--pink-deep), var(--blue-deep));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+      color: var(--pink-deep);
     }
 
     .overlay p {
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       color: var(--text-sub);
-      line-height: 1.55;
-      margin-bottom: 16px;
+      line-height: 1.5;
+      margin-bottom: 12px;
     }
 
     .legend {
       display: flex;
-      gap: 14px;
-      margin-bottom: 20px;
-      font-size: 0.82rem;
-      background: #ffffff;
-      padding: 8px 16px;
-      border-radius: 16px;
-      border: 1.5px solid var(--pink-light);
-      box-shadow: 0 4px 12px rgba(142, 202, 230, 0.14);
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      background-color: var(--bg-page);
+      padding: 6px 14px;
+      border-radius: 14px;
     }
 
     .legend-item {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--pink-main) 0%, var(--blue-main) 100%);
-      color: #ffffff;
+      background-color: var(--blue-main);
+      color: var(--white);
       border: none;
-      padding: 12px 32px;
-      font-size: 1rem;
+      padding: 10px 32px;
+      font-size: 0.96rem;
       font-weight: 800;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(255, 158, 187, 0.4);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 0 var(--blue-deep);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(142, 202, 230, 0.5);
+      background-color: #6ebae3;
     }
 
     .btn-primary:active {
-      transform: translateY(0);
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--blue-deep);
     }
 
     .mobile-controls {
       display: none;
       margin-top: 14px;
-      grid-template-columns: repeat(3, 54px);
-      grid-template-rows: repeat(2, 54px);
+      grid-template-columns: repeat(3, 52px);
+      grid-template-rows: repeat(2, 48px);
       gap: 8px;
+      touch-action: manipulation;
     }
 
     @media (max-width: 768px), (pointer: coarse) {
@@ -283,22 +297,23 @@
     }
 
     .d-btn {
-      background: #ffffff;
-      border: 1.5px solid var(--blue-light);
-      border-radius: 16px;
-      font-size: 1.1rem;
+      background-color: var(--blue-light);
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
       color: var(--blue-deep);
       font-weight: bold;
-      box-shadow: 0 4px 10px rgba(142, 202, 230, 0.18);
+      box-shadow: 0 3px 0 #bfe0f7;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
     .d-btn:active {
-      background: var(--pink-light);
+      background-color: var(--pink-light);
       color: var(--pink-deep);
-      transform: scale(0.94);
+      box-shadow: 0 1px 0 #f8c6d6;
+      transform: translateY(2px);
     }
     .d-up { grid-column: 2; grid-row: 1; }
     .d-left { grid-column: 1; grid-row: 2; }
@@ -306,19 +321,48 @@
     .d-right { grid-column: 3; grid-row: 2; }
 
     .footer-hint {
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 0.75rem;
       color: var(--text-sub);
+      text-align: center;
     }
   </style>
 </head>
 <body>
 
-  <div class="bg-bubble b1"></div>
-  <div class="bg-bubble b2"></div>
-  <div class="bg-bubble b3"></div>
-
   <div class="game-wrapper">
+    <!-- 右上角：寶寶藍微笑雲朵＋小愛心 -->
+    <svg class="corner-deco deco-cloud" viewBox="0 0 140 95" aria-hidden="true">
+      <!-- 漂浮小愛心 -->
+      <path d="M18 22 C18 16 26 16 26 22 C26 16 34 16 34 22 C34 29 26 34 26 34 C26 34 18 29 18 22 Z" fill="#ff9ebb"/>
+      <path d="M112 14 C112 10 118 10 118 14 C118 10 124 10 124 14 C124 19 118 23 118 23 C118 23 112 19 112 14 Z" fill="#ff9ebb"/>
+      <!-- 蓬鬆雲朵主體 -->
+      <path d="M34 78 H108 C122 78 130 68 128 56 C126 45 116 39 106 41 C102 24 84 16 68 23 C56 15 38 21 34 36 C21 37 14 48 16 60 C18 71 25 78 34 78 Z" fill="#e3f2fd" stroke="#7ec4ea" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- 雲朵五官 -->
+      <circle cx="56" cy="54" r="4" fill="#4a5568"/>
+      <circle cx="88" cy="54" r="4" fill="#4a5568"/>
+      <ellipse cx="45" cy="61" rx="6" ry="3.5" fill="#ffb3c6"/>
+      <ellipse cx="99" cy="61" rx="6" ry="3.5" fill="#ffb3c6"/>
+      <path d="M66 59 Q72 65 78 59" fill="none" stroke="#4a5568" stroke-width="3.2" stroke-linecap="round"/>
+    </svg>
+
+    <!-- 左下角：粉藍蝴蝶結馬卡龍 -->
+    <svg class="corner-deco deco-macaron" viewBox="0 0 110 105" aria-hidden="true">
+      <!-- 上層粉紅餅殼 -->
+      <path d="M18 46 C18 24 92 24 92 46 Z" fill="#ff9ebb" stroke="#f06595" stroke-width="4" stroke-linejoin="round"/>
+      <!-- 餅殼蕾絲裙邊 -->
+      <rect x="15" y="45" width="80" height="7" rx="3.5" fill="#ffc2d1"/>
+      <!-- 中間純白奶油夾心 -->
+      <rect x="19" y="52" width="72" height="10" rx="5" fill="#ffffff" stroke="#7ec4ea" stroke-width="3"/>
+      <!-- 下層寶寶藍餅殼 -->
+      <rect x="15" y="62" width="80" height="7" rx="3.5" fill="#bae6fd"/>
+      <path d="M18 68 C18 88 92 88 92 68 Z" fill="#8ecae6" stroke="#4ea3d8" stroke-width="4" stroke-linejoin="round"/>
+      <!-- 餅殼上的可愛笑臉 -->
+      <circle cx="43" cy="37" r="3.2" fill="#4a5568"/>
+      <circle cx="67" cy="37" r="3.2" fill="#4a5568"/>
+      <path d="M51 39 Q55 43 59 39" fill="none" stroke="#4a5568" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+
     <div class="header">
       <div class="title-group">
         <h1>✦ 超餓蛇蛇 ✦</h1>
@@ -351,19 +395,62 @@
 
       <!-- 開始與結束畫面覆蓋層 -->
       <div class="overlay" id="overlay">
+        <!-- 開始畫面：草莓奶油杯子蛋糕 -->
+        <svg id="mascotStart" class="hero-mascot" viewBox="0 0 120 120" aria-hidden="true">
+          <!-- 頂部粉紅小愛心草莓 -->
+          <path d="M52 24 C52 16 60 16 60 22 C60 16 68 16 68 24 C68 32 60 37 60 37 C60 37 52 32 52 24 Z" fill="#f06595"/>
+          <!-- 純白蓬鬆鮮奶油 -->
+          <path d="M24 64 C20 52 32 46 38 46 C36 34 50 28 60 34 C70 28 84 34 82 46 C88 46 100 52 96 64 Z" fill="#ffffff" stroke="#ff9ebb" stroke-width="4" stroke-linejoin="round"/>
+          <!-- 彩色糖針點綴 -->
+          <circle cx="44" cy="48" r="2.8" fill="#7ec4ea"/>
+          <circle cx="76" cy="48" r="2.8" fill="#ff9ebb"/>
+          <circle cx="60" cy="44" r="2.8" fill="#ffd166"/>
+          <!-- 寶寶藍蛋糕紙杯 -->
+          <path d="M28 64 L36 102 C37 106 41 108 45 108 H75 C79 108 83 106 84 102 L92 64 Z" fill="#e3f2fd" stroke="#7ec4ea" stroke-width="4" stroke-linejoin="round"/>
+          <!-- 紙杯直條紋 -->
+          <line x1="46" y1="68" x2="49" y2="104" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="60" y1="68" x2="60" y2="104" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="74" y1="68" x2="71" y2="104" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- 紙杯上的可愛笑臉 -->
+          <circle cx="48" cy="82" r="4" fill="#4a5568"/>
+          <circle cx="72" cy="82" r="4" fill="#4a5568"/>
+          <ellipse cx="39" cy="88" rx="5.5" ry="3.2" fill="#ffb3c6"/>
+          <ellipse cx="81" cy="88" rx="5.5" ry="3.2" fill="#ffb3c6"/>
+          <path d="M55 86 Q60 91 65 86" fill="none" stroke="#4a5568" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <!-- 結束畫面：暈頭轉向小幽靈（Game Over 時自動切換顯示） -->
+        <svg id="mascotOver" class="hero-mascot" style="display: none;" viewBox="0 0 120 120" aria-hidden="true">
+          <!-- 頭頂小星星 -->
+          <text x="60" y="22" font-size="16" text-anchor="middle" fill="#ff9ebb">✦ ✧ ✦</text>
+          <!-- 純白圓滾滾小幽靈 -->
+          <path d="M30 66 C30 38 44 28 60 28 C76 28 90 38 90 66 L90 98 L78 90 L66 98 L60 92 L54 98 L42 90 L30 98 Z" fill="#ffffff" stroke="#7ec4ea" stroke-width="4" stroke-linejoin="round"/>
+          <!-- 兩隻小手手 -->
+          <path d="M30 62 Q16 56 22 48" fill="none" stroke="#7ec4ea" stroke-width="4" stroke-linecap="round"/>
+          <path d="M90 62 Q104 56 98 48" fill="none" stroke="#7ec4ea" stroke-width="4" stroke-linecap="round"/>
+          <!-- ＞ ＜ 委屈眼睛 -->
+          <path d="M40 54 L49 59 L40 64" fill="none" stroke="#4a5568" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M80 54 L71 59 L80 64" fill="none" stroke="#4a5568" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- 粉紅腮紅 -->
+          <ellipse cx="38" cy="69" rx="6" ry="3.5" fill="#ffb3c6"/>
+          <ellipse cx="82" cy="69" rx="6" ry="3.5" fill="#ffb3c6"/>
+          <!-- 波浪小嘴 -->
+          <path d="M51 72 Q55.5 68 60 72 Q64.5 76 69 72" fill="none" stroke="#4a5568" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
         <h2 id="overlayTitle">超餓蛇蛇</h2>
-        <p id="overlayDesc">使用 <b>方向鍵 / WASD</b> 或 <b>(手機)滑動螢幕</b> 控制方向<br>連續收集 🐱 可觸發 Combo 加成！</p>
+        <p id="overlayDesc">使用 <b>方向鍵 / WASD</b> 或 <b>(手機)滑動棋盤</b> 控制方向<br>連續收集 🐱 可觸發 Combo 加成！</p>
         <div class="legend">
           <div class="legend-item">
-            <span style="font-size: 1.2rem;">🐱</span>
+            <span style="font-size: 1.15rem;">🐱</span>
             <span>+10分</span>
           </div>
           <div class="legend-item">
-            <span style="font-size: 1.2rem;">🐵</span>
+            <span style="font-size: 1.15rem;">🐵</span>
             <span>雙倍</span>
           </div>
           <div class="legend-item">
-            <span style="font-size: 1.2rem;">🦍</span>
+            <span style="font-size: 1.15rem;">🦍</span>
             <span>護盾</span>
           </div>
         </div>
@@ -395,6 +482,8 @@
     const overlayDesc = document.getElementById("overlayDesc");
     const startBtn = document.getElementById("startBtn");
     const soundToggle = document.getElementById("soundToggle");
+    const mascotStart = document.getElementById("mascotStart");
+    const mascotOver = document.getElementById("mascotOver");
 
     const GRID_SIZE = 19;
     const TILE = canvas.width / GRID_SIZE;
@@ -402,8 +491,8 @@
     let snake = [];
     let dir = { x: 1, y: 0 };
     let nextDir = { x: 1, y: 0 };
-    let food = null;        // 🐱
-    let specialItem = null; // 🐵（雙倍）或 🦍（護盾）
+    let food = null;
+    let specialItem = null;
     let particles = [];
 
     let score = 0;
@@ -423,7 +512,6 @@
 
     highScoreEl.textContent = highScore;
 
-    // Web Audio API 音效
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     function playTone(freq, type = "sine", duration = 0.12, vol = 0.12) {
       if (!soundEnabled) return;
@@ -577,7 +665,6 @@
 
       snake.unshift(head);
 
-      // 吃到 🐱
       if (head.x === food.x && head.y === food.y) {
         if (now - lastEatTime < 3800) {
           combo = Math.min(combo + 1, 8);
@@ -589,7 +676,7 @@
         const multiplier = doubleTimer > 0 ? 2 : 1;
         score += 10 * combo * multiplier;
 
-        spawnParticles(food.x, food.y, "#ff8fab");
+        spawnParticles(food.x, food.y, "#ff9ebb");
         playEatSound(combo);
         shakeTime = 100;
 
@@ -601,14 +688,13 @@
         snake.pop();
       }
 
-      // 吃到 🐵 或 🦍
       if (specialItem && head.x === specialItem.x && head.y === specialItem.y) {
         if (specialItem.type === "monkey") {
           doubleTimer = 9000;
-          spawnParticles(specialItem.x, specialItem.y, "#8ecae6");
+          spawnParticles(specialItem.x, specialItem.y, "#7ec4ea");
         } else {
           shieldTimer = 9000;
-          spawnParticles(specialItem.x, specialItem.y, "#ffc2d1");
+          spawnParticles(specialItem.x, specialItem.y, "#ff9ebb");
         }
         score += 20;
         playPowerupSound();
@@ -622,6 +708,8 @@
       isRunning = false;
       shakeTime = 260;
       playGameOverSound();
+      mascotStart.style.display = "none";
+      mascotOver.style.display = "block";
       overlayTitle.textContent = "遊戲結束 ✦";
       overlayDesc.innerHTML = `本次得分：<b>${score}</b> 分（最高紀錄：<b>${highScore}</b> 分）<br>再挑戰一次突破紀錄吧！`;
       startBtn.textContent = "再玩一局";
@@ -646,7 +734,6 @@
         ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
       }
 
-      // 1. 純白與極淺粉藍棋盤格
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -657,7 +744,6 @@
         }
       }
 
-      // 2. 繪製 🐱 表情符號（帶呼吸放大縮小動畫）
       if (food) {
         const cx = (food.x + 0.5) * TILE;
         const cy = (food.y + 0.5) * TILE;
@@ -673,7 +759,6 @@
         ctx.restore();
       }
 
-      // 3. 繪製 🐵 或 🦍 表情符號
       if (specialItem) {
         const cx = (specialItem.x + 0.5) * TILE;
         const cy = (specialItem.y + 0.5) * TILE;
@@ -689,28 +774,39 @@
         ctx.restore();
       }
 
-      // 4. 繪製粉藍漸層蛇身
-      snake.forEach((seg, index) => {
-        const ratio = index / Math.max(snake.length - 1, 1);
-        const r = Math.round(255 * (1 - ratio) + 142 * ratio);
-        const g = Math.round(143 * (1 - ratio) + 202 * ratio);
-        const b = Math.round(171 * (1 - ratio) + 230 * ratio);
+      const bodyPalette = [
+        { fill: "#ff9ebb", stroke: null },
+        { fill: "#8ecae6", stroke: null },
+        { fill: "#ffffff", stroke: "#8ecae6" }
+      ];
 
+      snake.forEach((seg, index) => {
         const pad = index === 0 ? 1.2 : 2.2;
         const size = TILE - pad * 2;
         const x = seg.x * TILE + pad;
         const y = seg.y * TILE + pad;
 
         ctx.save();
-        if (shieldTimer > 0) {
-          ctx.shadowColor = "#60a5fa";
-          ctx.shadowBlur = 10;
-        }
-        ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+        const style = index === 0
+          ? { fill: "#ff8fab", stroke: null }
+          : bodyPalette[(index - 1) % bodyPalette.length];
+
+        ctx.fillStyle = style.fill;
         drawRoundRect(x, y, size, size, index === 0 ? 8 : 6);
         ctx.fill();
 
-        // 蛇頭小眼睛
+        if (style.stroke) {
+          ctx.strokeStyle = style.stroke;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+
+        if (shieldTimer > 0 && index === 0) {
+          ctx.strokeStyle = "#4ea3d8";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
         if (index === 0) {
           ctx.fillStyle = "#ffffff";
           const eyeOffsetX = dir.x !== 0 ? dir.x * 3 : 0;
@@ -735,7 +831,6 @@
         ctx.restore();
       });
 
-      // 5. 粒子特效
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
@@ -848,7 +943,6 @@
 
     startBtn.addEventListener("click", initGame);
 
-    // 初始預覽畫面繪製
     spawnFood();
     render(performance.now());
   </script>
