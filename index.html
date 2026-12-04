@@ -41,7 +41,7 @@
       justify-content: flex-start;
       background-color: var(--bg-page);
       color: var(--text-main);
-      padding: 36px 14px calc(40px + env(safe-area-inset-bottom));
+      padding: 38px 14px calc(40px + env(safe-area-inset-bottom));
     }
 
     .game-wrapper {
@@ -59,23 +59,23 @@
       width: 100%;
     }
 
-    /* 卡片角落純色手繪小物 */
+    /* 卡片角落純色手繪小猩猩裝飾 */
     .corner-deco {
       position: absolute;
       pointer-events: none;
       z-index: 5;
     }
-    .deco-cloud {
-      top: -30px;
+    .deco-gorilla-top {
+      top: -34px;
       right: 18px;
-      width: 72px;
-      height: 48px;
+      width: 66px;
+      height: 46px;
     }
-    .deco-macaron {
-      bottom: -16px;
-      left: 12px;
-      width: 58px;
-      height: 54px;
+    .deco-gorilla-bottom {
+      bottom: -14px;
+      left: 10px;
+      width: 60px;
+      height: 58px;
     }
 
     .header {
@@ -216,15 +216,15 @@
     }
 
     .hero-mascot {
-      width: 68px;
-      height: 68px;
+      width: 74px;
+      height: 74px;
       margin-bottom: 4px;
       animation: bobble 1.5s ease-in-out infinite alternate;
     }
 
     @keyframes bobble {
-      from { transform: translateY(0px) rotate(-3deg); }
-      to { transform: translateY(-4px) rotate(3deg); }
+      from { transform: translateY(0px) rotate(-2.5deg); }
+      to { transform: translateY(-4px) rotate(2.5deg); }
     }
 
     .overlay h2 {
@@ -331,36 +331,61 @@
 <body>
 
   <div class="game-wrapper">
-    <!-- 右上角：寶寶藍微笑雲朵＋小愛心 -->
-    <svg class="corner-deco deco-cloud" viewBox="0 0 140 95" aria-hidden="true">
-      <!-- 漂浮小愛心 -->
-      <path d="M18 22 C18 16 26 16 26 22 C26 16 34 16 34 22 C34 29 26 34 26 34 C26 34 18 29 18 22 Z" fill="#ff9ebb"/>
-      <path d="M112 14 C112 10 118 10 118 14 C118 10 124 10 124 14 C124 19 118 23 118 23 C118 23 112 19 112 14 Z" fill="#ff9ebb"/>
-      <!-- 蓬鬆雲朵主體 -->
-      <path d="M34 78 H108 C122 78 130 68 128 56 C126 45 116 39 106 41 C102 24 84 16 68 23 C56 15 38 21 34 36 C21 37 14 48 16 60 C18 71 25 78 34 78 Z" fill="#e3f2fd" stroke="#7ec4ea" stroke-width="4.5" stroke-linejoin="round"/>
-      <!-- 雲朵五官 -->
-      <circle cx="56" cy="54" r="4" fill="#4a5568"/>
-      <circle cx="88" cy="54" r="4" fill="#4a5568"/>
-      <ellipse cx="45" cy="61" rx="6" ry="3.5" fill="#ffb3c6"/>
-      <ellipse cx="99" cy="61" rx="6" ry="3.5" fill="#ffb3c6"/>
-      <path d="M66 59 Q72 65 78 59" fill="none" stroke="#4a5568" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- 右上角：探頭微笑的寶寶藍小猩猩 -->
+    <svg class="corner-deco deco-gorilla-top" viewBox="0 0 130 92" aria-hidden="true">
+      <!-- 左右圓耳朵 -->
+      <circle cx="24" cy="54" r="11" fill="#8ecae6" stroke="#4a5568" stroke-width="3.8"/>
+      <circle cx="24" cy="54" r="5.5" fill="#ffdce6"/>
+      <circle cx="106" cy="54" r="11" fill="#8ecae6" stroke="#4a5568" stroke-width="3.8"/>
+      <circle cx="106" cy="54" r="5.5" fill="#ffdce6"/>
+      <!-- 猩猩招牌圓拱頭頂 -->
+      <path d="M24 88 C22 52 36 38 45 35 C51 20 79 20 85 35 C94 38 108 52 106 88 Z" fill="#8ecae6" stroke="#4a5568" stroke-width="3.8" stroke-linejoin="round"/>
+      <!-- 頭頂呆毛 -->
+      <path d="M65 23 Q71 10 79 18" fill="none" stroke="#4a5568" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- 純白心形臉譜 -->
+      <path d="M65 48 C56 38 39 42 39 55 C39 61 41 64 38 71 C38 80 49 86 65 86 C81 86 92 80 92 71 C89 64 91 61 91 55 C91 42 74 38 65 48 Z" fill="#ffffff"/>
+      <!-- 圓眼睛 -->
+      <circle cx="52" cy="56" r="4.5" fill="#4a5568"/>
+      <circle cx="78" cy="56" r="4.5" fill="#4a5568"/>
+      <circle cx="50.5" cy="54.5" r="1.6" fill="#ffffff"/>
+      <circle cx="76.5" cy="54.5" r="1.6" fill="#ffffff"/>
+      <!-- 猩猩小鼻孔 -->
+      <circle cx="60" cy="67" r="2.3" fill="#ff9ebb"/>
+      <circle cx="70" cy="67" r="2.3" fill="#ff9ebb"/>
+      <!-- 腮紅與微笑 -->
+      <ellipse cx="43" cy="66" rx="5.5" ry="3.2" fill="#ffb3c6"/>
+      <ellipse cx="87" cy="66" rx="5.5" ry="3.2" fill="#ffb3c6"/>
+      <path d="M56 74 Q65 80 74 74" fill="none" stroke="#4a5568" stroke-width="3" stroke-linecap="round"/>
+      <!-- 扶著卡片邊框的小手手 -->
+      <ellipse cx="40" cy="86" rx="9" ry="5.5" fill="#8ecae6" stroke="#4a5568" stroke-width="3.2"/>
+      <ellipse cx="90" cy="86" rx="9" ry="5.5" fill="#8ecae6" stroke="#4a5568" stroke-width="3.2"/>
     </svg>
 
-    <!-- 左下角：粉藍蝴蝶結馬卡龍 -->
-    <svg class="corner-deco deco-macaron" viewBox="0 0 110 105" aria-hidden="true">
-      <!-- 上層粉紅餅殼 -->
-      <path d="M18 46 C18 24 92 24 92 46 Z" fill="#ff9ebb" stroke="#f06595" stroke-width="4" stroke-linejoin="round"/>
-      <!-- 餅殼蕾絲裙邊 -->
-      <rect x="15" y="45" width="80" height="7" rx="3.5" fill="#ffc2d1"/>
-      <!-- 中間純白奶油夾心 -->
-      <rect x="19" y="52" width="72" height="10" rx="5" fill="#ffffff" stroke="#7ec4ea" stroke-width="3"/>
-      <!-- 下層寶寶藍餅殼 -->
-      <rect x="15" y="62" width="80" height="7" rx="3.5" fill="#bae6fd"/>
-      <path d="M18 68 C18 88 92 88 92 68 Z" fill="#8ecae6" stroke="#4ea3d8" stroke-width="4" stroke-linejoin="round"/>
-      <!-- 餅殼上的可愛笑臉 -->
-      <circle cx="43" cy="37" r="3.2" fill="#4a5568"/>
-      <circle cx="67" cy="37" r="3.2" fill="#4a5568"/>
-      <path d="M51 39 Q55 43 59 39" fill="none" stroke="#4a5568" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- 左下角：抱著愛心的軟萌白粉小猩猩 -->
+    <svg class="corner-deco deco-gorilla-bottom" viewBox="0 0 120 116" aria-hidden="true">
+      <!-- 小耳朵 -->
+      <circle cx="22" cy="56" r="10" fill="#ffffff" stroke="#4a5568" stroke-width="3.8"/>
+      <circle cx="22" cy="56" r="5" fill="#ffdce6"/>
+      <circle cx="98" cy="56" r="10" fill="#ffffff" stroke="#4a5568" stroke-width="3.8"/>
+      <circle cx="98" cy="56" r="5" fill="#ffdce6"/>
+      <!-- 圓拱頭身主體 -->
+      <path d="M22 68 C20 42 35 30 43 27 C49 14 71 14 77 27 C85 30 100 42 98 68 C96 92 82 104 60 104 C38 104 24 92 22 68 Z" fill="#ffffff" stroke="#4a5568" stroke-width="3.8" stroke-linejoin="round"/>
+      <!-- 櫻花粉臉罩 -->
+      <path d="M60 44 C51 35 36 39 36 51 C36 56 37 59 35 65 C35 76 47 83 60 83 C73 83 85 76 85 65 C83 59 84 56 84 51 C84 39 69 35 60 44 Z" fill="#ffe8ef"/>
+      <!-- 眼睛 -->
+      <circle cx="48" cy="51" r="4.2" fill="#4a5568"/>
+      <circle cx="72" cy="51" r="4.2" fill="#4a5568"/>
+      <circle cx="46.8" cy="49.8" r="1.5" fill="#ffffff"/>
+      <circle cx="70.8" cy="49.8" r="1.5" fill="#ffffff"/>
+      <!-- 小鼻孔與嘴 -->
+      <circle cx="56" cy="61" r="2.2" fill="#f06595"/>
+      <circle cx="64" cy="61" r="2.2" fill="#f06595"/>
+      <path d="M52 68 Q60 73 68 68" fill="none" stroke="#4a5568" stroke-width="2.8" stroke-linecap="round"/>
+      <!-- 懷裡抱著的大愛心 -->
+      <path d="M46 86 C46 78 60 78 60 85 C60 78 74 78 74 86 C74 96 60 103 60 103 C60 103 46 96 46 86 Z" fill="#ff9ebb" stroke="#f06595" stroke-width="2.8"/>
+      <!-- 抱愛心的小手臂 -->
+      <ellipse cx="42" cy="89" rx="8" ry="6" fill="#ffffff" stroke="#4a5568" stroke-width="3.2"/>
+      <ellipse cx="78" cy="89" rx="8" ry="6" fill="#ffffff" stroke="#4a5568" stroke-width="3.2"/>
     </svg>
 
     <div class="header">
@@ -395,47 +420,69 @@
 
       <!-- 開始與結束畫面覆蓋層 -->
       <div class="overlay" id="overlay">
-        <!-- 開始畫面：草莓奶油杯子蛋糕 -->
-        <svg id="mascotStart" class="hero-mascot" viewBox="0 0 120 120" aria-hidden="true">
-          <!-- 頂部粉紅小愛心草莓 -->
-          <path d="M52 24 C52 16 60 16 60 22 C60 16 68 16 68 24 C68 32 60 37 60 37 C60 37 52 32 52 24 Z" fill="#f06595"/>
-          <!-- 純白蓬鬆鮮奶油 -->
-          <path d="M24 64 C20 52 32 46 38 46 C36 34 50 28 60 34 C70 28 84 34 82 46 C88 46 100 52 96 64 Z" fill="#ffffff" stroke="#ff9ebb" stroke-width="4" stroke-linejoin="round"/>
-          <!-- 彩色糖針點綴 -->
-          <circle cx="44" cy="48" r="2.8" fill="#7ec4ea"/>
-          <circle cx="76" cy="48" r="2.8" fill="#ff9ebb"/>
-          <circle cx="60" cy="44" r="2.8" fill="#ffd166"/>
-          <!-- 寶寶藍蛋糕紙杯 -->
-          <path d="M28 64 L36 102 C37 106 41 108 45 108 H75 C79 108 83 106 84 102 L92 64 Z" fill="#e3f2fd" stroke="#7ec4ea" stroke-width="4" stroke-linejoin="round"/>
-          <!-- 紙杯直條紋 -->
-          <line x1="46" y1="68" x2="49" y2="104" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="60" y1="68" x2="60" y2="104" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="74" y1="68" x2="71" y2="104" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- 紙杯上的可愛笑臉 -->
-          <circle cx="48" cy="82" r="4" fill="#4a5568"/>
-          <circle cx="72" cy="82" r="4" fill="#4a5568"/>
-          <ellipse cx="39" cy="88" rx="5.5" ry="3.2" fill="#ffb3c6"/>
-          <ellipse cx="81" cy="88" rx="5.5" ry="3.2" fill="#ffb3c6"/>
-          <path d="M55 86 Q60 91 65 86" fill="none" stroke="#4a5568" stroke-width="3" stroke-linecap="round"/>
+        <!-- 主畫面中央：戴皇冠比耶的Q版小猩猩 -->
+        <svg id="mascotStart" class="hero-mascot" viewBox="0 0 130 130" aria-hidden="true">
+          <!-- 頭頂寶寶藍小皇冠 -->
+          <path d="M51 22 L54 11 L65 18 L76 11 L79 22 Z" fill="#7ec4ea" stroke="#4a5568" stroke-width="3" stroke-linejoin="round"/>
+          <!-- 左右圓耳朵 -->
+          <circle cx="24" cy="64" r="12" fill="#8ecae6" stroke="#4a5568" stroke-width="3.8"/>
+          <circle cx="24" cy="64" r="6" fill="#ffdce6"/>
+          <circle cx="106" cy="64" r="12" fill="#8ecae6" stroke="#4a5568" stroke-width="3.8"/>
+          <circle cx="106" cy="64" r="6" fill="#ffdce6"/>
+          <!-- 開心舉起的小手臂 -->
+          <path d="M26 84 Q10 70 18 58 Q26 54 32 72" fill="#8ecae6" stroke="#4a5568" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M104 84 Q120 70 112 58 Q104 54 98 72" fill="#8ecae6" stroke="#4a5568" stroke-width="3.8" stroke-linecap="round"/>
+          <!-- Q版猩猩圓拱頭身 -->
+          <path d="M25 74 C23 44 38 30 47 27 C52 17 78 17 83 27 C92 30 107 44 105 74 C103 102 88 114 65 114 C42 114 27 102 25 74 Z" fill="#8ecae6" stroke="#4a5568" stroke-width="3.8" stroke-linejoin="round"/>
+          <!-- 純白心形臉譜 -->
+          <path d="M65 50 C55 39 37 44 37 58 C37 64 39 68 36 75 C36 89 49 97 65 97 C81 97 94 89 94 75 C91 68 93 64 93 58 C93 44 75 39 65 50 Z" fill="#ffffff"/>
+          <!-- 眉毛 -->
+          <path d="M44 48 Q50 44 56 48" fill="none" stroke="#4a5568" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M74 48 Q80 44 86 48" fill="none" stroke="#4a5568" stroke-width="2.8" stroke-linecap="round"/>
+          <!-- 水汪汪大眼 -->
+          <circle cx="50" cy="59" r="5.2" fill="#4a5568"/>
+          <circle cx="80" cy="59" r="5.2" fill="#4a5568"/>
+          <circle cx="48.5" cy="57.2" r="1.9" fill="#ffffff"/>
+          <circle cx="78.5" cy="57.2" r="1.9" fill="#ffffff"/>
+          <!-- 粉紅腮紅 -->
+          <ellipse cx="40" cy="70" rx="6.5" ry="3.8" fill="#ffb3c6"/>
+          <ellipse cx="90" cy="70" rx="6.5" ry="3.8" fill="#ffb3c6"/>
+          <!-- 猩猩招牌小鼻孔 -->
+          <circle cx="60" cy="71" r="2.5" fill="#ff9ebb"/>
+          <circle cx="70" cy="71" r="2.5" fill="#ff9ebb"/>
+          <!-- 開心張嘴笑 -->
+          <path d="M55 79 Q65 90 75 79 Z" fill="#ff9ebb" stroke="#4a5568" stroke-width="2.8" stroke-linejoin="round"/>
+          <!-- 小腳丫 -->
+          <ellipse cx="48" cy="113" rx="10" ry="6" fill="#ffffff" stroke="#4a5568" stroke-width="3.2"/>
+          <ellipse cx="82" cy="113" rx="10" ry="6" fill="#ffffff" stroke="#4a5568" stroke-width="3.2"/>
         </svg>
 
-        <!-- 結束畫面：暈頭轉向小幽靈（Game Over 時自動切換顯示） -->
-        <svg id="mascotOver" class="hero-mascot" style="display: none;" viewBox="0 0 120 120" aria-hidden="true">
-          <!-- 頭頂小星星 -->
-          <text x="60" y="22" font-size="16" text-anchor="middle" fill="#ff9ebb">✦ ✧ ✦</text>
-          <!-- 純白圓滾滾小幽靈 -->
-          <path d="M30 66 C30 38 44 28 60 28 C76 28 90 38 90 66 L90 98 L78 90 L66 98 L60 92 L54 98 L42 90 L30 98 Z" fill="#ffffff" stroke="#7ec4ea" stroke-width="4" stroke-linejoin="round"/>
-          <!-- 兩隻小手手 -->
-          <path d="M30 62 Q16 56 22 48" fill="none" stroke="#7ec4ea" stroke-width="4" stroke-linecap="round"/>
-          <path d="M90 62 Q104 56 98 48" fill="none" stroke="#7ec4ea" stroke-width="4" stroke-linecap="round"/>
+        <!-- 結束畫面：暈頭轉向委屈小猩猩 -->
+        <svg id="mascotOver" class="hero-mascot" style="display: none;" viewBox="0 0 130 130" aria-hidden="true">
+          <!-- 頭頂汗滴與星星 -->
+          <text x="65" y="18" font-size="15" text-anchor="middle" fill="#ff9ebb">✦ ✧ ✦</text>
+          <path d="M104 34 Q109 42 104 46 Q99 42 104 34 Z" fill="#7ec4ea"/>
+          <!-- 左右圓耳朵 -->
+          <circle cx="24" cy="64" r="12" fill="#8ecae6" stroke="#4a5568" stroke-width="3.8"/>
+          <circle cx="106" cy="64" r="12" fill="#8ecae6" stroke="#4a5568" stroke-width="3.8"/>
+          <!-- Q版猩猩圓拱頭身 -->
+          <path d="M25 74 C23 44 38 30 47 27 C52 17 78 17 83 27 C92 30 107 44 105 74 C103 102 88 114 65 114 C42 114 27 102 25 74 Z" fill="#8ecae6" stroke="#4a5568" stroke-width="3.8" stroke-linejoin="round"/>
+          <!-- 純白心形臉譜 -->
+          <path d="M65 50 C55 39 37 44 37 58 C37 64 39 68 36 75 C36 89 49 97 65 97 C81 97 94 89 94 75 C91 68 93 64 93 58 C93 44 75 39 65 50 Z" fill="#ffffff"/>
           <!-- ＞ ＜ 委屈眼睛 -->
-          <path d="M40 54 L49 59 L40 64" fill="none" stroke="#4a5568" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M80 54 L71 59 L80 64" fill="none" stroke="#4a5568" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M43 54 L53 59 L43 64" fill="none" stroke="#4a5568" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M87 54 L77 59 L87 64" fill="none" stroke="#4a5568" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
           <!-- 粉紅腮紅 -->
-          <ellipse cx="38" cy="69" rx="6" ry="3.5" fill="#ffb3c6"/>
-          <ellipse cx="82" cy="69" rx="6" ry="3.5" fill="#ffb3c6"/>
-          <!-- 波浪小嘴 -->
-          <path d="M51 72 Q55.5 68 60 72 Q64.5 76 69 72" fill="none" stroke="#4a5568" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="40" cy="70" rx="6.5" ry="3.8" fill="#ffb3c6"/>
+          <ellipse cx="90" cy="70" rx="6.5" ry="3.8" fill="#ffb3c6"/>
+          <!-- 猩猩小鼻孔 -->
+          <circle cx="60" cy="71" r="2.5" fill="#ff9ebb"/>
+          <circle cx="70" cy="71" r="2.5" fill="#ff9ebb"/>
+          <!-- 波浪委屈嘴 -->
+          <path d="M54 82 Q59.5 78 65 82 Q70.5 86 76 82" fill="none" stroke="#4a5568" stroke-width="3" stroke-linecap="round"/>
+          <!-- 抱頭小手手 -->
+          <ellipse cx="38" cy="84" rx="9" ry="7" fill="#ffffff" stroke="#4a5568" stroke-width="3.2"/>
+          <ellipse cx="92" cy="84" rx="9" ry="7" fill="#ffffff" stroke="#4a5568" stroke-width="3.2"/>
         </svg>
 
         <h2 id="overlayTitle">超餓蛇蛇</h2>
